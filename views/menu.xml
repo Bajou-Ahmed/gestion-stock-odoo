@@ -1,0 +1,11 @@
+<odoo>
+    <menuitem id="menu_stock_root"
+              name="🏪 Gestion Stock"
+              sequence="10"/>
+
+    <menuitem id="menu_produits"
+              name="Produits"
+              parent="menu_stock_root"
+              action="action_produit"
+              sequence="1"/>
+</odoo>

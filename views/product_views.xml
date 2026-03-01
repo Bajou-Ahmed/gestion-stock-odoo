@@ -1,0 +1,80 @@
+<odoo>
+    <!-- ═══ VUE FORMULAIRE ═══ -->
+    <record id="view_produit_form" model="ir.ui.view">
+        <field name="name">gestion.produit.form</field>
+        <field name="model">gestion.produit</field>
+        <field name="arch" type="xml">
+            <form string="Produit">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom du produit"/></h1>
+                    </div>
+                    <group>
+                        <group string="Informations">
+                            <field name="reference"/>
+                            <field name="categorie"/>
+                            <field name="prix"/>
+                            <field name="actif"/>
+                        </group>
+                        <group string="Stock">
+                            <field name="quantite"/>
+                            <field name="etat"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ═══ VUE LISTE ═══ -->
+    <record id="view_produit_tree" model="ir.ui.view">
+        <field name="name">gestion.produit.tree</field>
+        <field name="model">gestion.produit</field>
+        <field name="arch" type="xml">
+            <tree string="Produits"
+                  decoration-danger="etat == 'Rupture'"
+                  decoration-warning="etat == 'Stock faible'"
+                  decoration-success="etat == 'Disponible'">
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="categorie"/>
+                <field name="prix"/>
+                <field name="quantite"/>
+                <field name="etat"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ═══ VUE RECHERCHE ═══ -->
+    <record id="view_produit_search" model="ir.ui.view">
+        <field name="name">gestion.produit.search</field>
+        <field name="model">gestion.produit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Nom"/>
+                <field name="reference"/>
+                <filter name="disponible" string="Disponible"
+                        domain="[('quantite','&gt;',10)]"/>
+                <filter name="faible" string="Stock faible"
+                        domain="[('quantite','&gt;',0),('quantite','&lt;=',10)]"/>
+                <filter name="rupture" string="Rupture"
+                        domain="[('quantite','=',0)]"/>
+                <group expand="0" string="Grouper par">
+                    <filter name="group_categorie" string="Catégorie"
+                            context="{'group_by': 'categorie'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ═══ ACTION ═══ -->
+    <record id="action_produit" model="ir.actions.act_window">
+        <field name="name">Produits</field>
+        <field name="res_model">gestion.produit</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_produit_search"/>
+    </record>
+</odoo>

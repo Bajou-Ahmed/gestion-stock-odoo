@@ -1,0 +1,92 @@
+<odoo>
+    <!-- ═══ PAGE LISTE PRODUITS ═══ -->
+    <template id="template_liste_produits" name="Liste Produits">
+        <t t-call="website.layout">
+            <div class="container mt-5">
+                <h1 class="text-center mb-4">🏪 Notre Stock</h1>
+
+                <div class="row">
+                    <t t-foreach="produits" t-as="produit">
+                        <div class="col-md-4 mb-4">
+                            <div class="card shadow h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <t t-esc="produit.name"/>
+                                    </h5>
+                                    <p class="card-text">
+                                        <strong>Réf :</strong>
+                                        <t t-esc="produit.reference or 'N/A'"/>
+                                    </p>
+                                    <p class="card-text">
+                                        <strong>Prix :</strong>
+                                        <t t-esc="produit.prix"/> DH
+                                    </p>
+                                    <p class="card-text">
+                                        <strong>Quantité :</strong>
+                                        <t t-esc="produit.quantite"/>
+                                    </p>
+                                    <span t-attf-class="badge #{produit.etat == 'Disponible' and 'bg-success' or produit.etat == 'Stock faible' and 'bg-warning' or 'bg-danger'}">
+                                        <t t-esc="produit.etat"/>
+                                    </span>
+                                </div>
+                                <div class="card-footer">
+                                    <a t-attf-href="/stock/#{produit.id}"
+                                       class="btn btn-primary w-100">
+                                        Voir détail
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <t t-if="not produits">
+                    <div class="alert alert-warning text-center">
+                        Aucun produit disponible.
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <!-- ═══ PAGE DETAIL PRODUIT ═══ -->
+    <template id="template_detail_produit" name="Detail Produit">
+        <t t-call="website.layout">
+            <div class="container mt-5" style="max-width: 700px;">
+                <h1><t t-esc="produit.name"/></h1>
+                <hr/>
+                <table class="table table-bordered">
+                    <tr>
+                        <th>Référence</th>
+                        <td><t t-esc="produit.reference or 'N/A'"/></td>
+                    </tr>
+                    <tr>
+                        <th>Catégorie</th>
+                        <td><t t-esc="produit.categorie"/></td>
+                    </tr>
+                    <tr>
+                        <th>Prix</th>
+                        <td><t t-esc="produit.prix"/> DH</td>
+                    </tr>
+                    <tr>
+                        <th>Quantité</th>
+                        <td><t t-esc="produit.quantite"/></td>
+                    </tr>
+                    <tr>
+                        <th>État</th>
+                        <td>
+                            <span t-attf-class="badge #{produit.etat == 'Disponible' and 'bg-success' or produit.etat == 'Stock faible' and 'bg-warning' or 'bg-danger'}">
+                                <t t-esc="produit.etat"/>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Description</th>
+                        <td><t t-esc="produit.description or 'Aucune description'"/></td>
+                    </tr>
+                </table>
+                <a href="/stock" class="btn btn-secondary">← Retour au stock</a>
+            </div>
+        </t>
+    </template>
+</odoo>
